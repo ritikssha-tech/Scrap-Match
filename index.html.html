@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrap Match</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef7f2;--sf:#fff;--sf2:#e3f2ea;--ln:#cfe5d9;--ink:#0b2a22;--mu:#4b6d60;--g1:#0a5c47;--g2:#10b981;--or:#ff7a1a;--or2:#ffb020;--pos:#0f9d58;--neg:#d92d20;--map:#e1f1e8;--sh:0 10px 28px rgba(10,92,71,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06140f;--sf:#0d2a21;--sf2:#133a2e;--ln:#1d5242;--ink:#e9fbf3;--mu:#8fc2ae;--g1:#34d399;--map:#0a2119;--sh:none}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Manrope,'Noto Sans Tamil',system-ui,sans-serif;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+.ta{display:block;font-size:.78em;opacity:.78;font-weight:400}
+.hd{background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+.top{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,30px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;flex:1;letter-spacing:-.4px}
+.dt{display:none;gap:4px}
+.dt button{background:none;border:0;color:var(--mu);font:inherit;font-weight:800;padding:9px 16px;border-radius:10px;cursor:pointer}
+.dt button.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.lang{display:flex;background:var(--sf2);border-radius:9px;padding:3px}
+.lang button{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;font-weight:800;padding:6px 9px;border-radius:7px;cursor:pointer}
+.lang button.on{background:var(--or);color:#2a1200}
+main{max-width:1280px;margin:0 auto;padding:16px clamp(14px,3vw,30px) 0}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);animation:in .45s both;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mu{color:var(--mu);font-size:12.5px}
+h2{font-size:16px;margin:0;font-weight:800}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:clamp(18px,3vw,38px);margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#041f18,#0a5c47 55%,#10b981);display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:center}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(55px);animation:fl 8s ease-in-out infinite}
+.hero:before{width:280px;height:280px;background:#ff7a1a;opacity:.55;right:-70px;top:-90px}
+.hero:after{width:220px;height:220px;background:#ffd166;opacity:.35;left:35%;bottom:-120px;animation-delay:-4s}
+@keyframes fl{50%{transform:translate(-26px,20px)}}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(28px,3.8vw,50px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.2px}
+.hero p{margin:0;opacity:.92;font-size:clamp(14px,1.3vw,17px);max-width:480px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stagebox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:10px 10px 14px;backdrop-filter:blur(4px)}
+.stagebox svg{width:100%;height:auto;display:block}
+#cap{font-weight:800;font-size:15px;text-align:center;margin-top:6px;animation:in .5s both}
+#dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#dots button{width:30px;height:6px;border-radius:3px;border:0;background:rgba(255,255,255,.3);padding:0;cursor:pointer;overflow:hidden;position:relative}
+#dots button.on:after{content:"";position:absolute;inset:0;background:var(--or2);transform-origin:left;animation:pr 4.8s linear forwards}
+@keyframes pr{from{transform:scaleX(0)}}
+.btn,a.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:800;background:linear-gradient(135deg,var(--or),var(--or2));color:#2a1200;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.w{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.45)}
+.btn.o{background:none;color:var(--g1);border:1.5px solid var(--g2);box-shadow:none}
+.btn.g{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:none}
+.btn.f{display:block;width:100%;margin-top:12px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi div{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.kpi b{font-size:clamp(22px,2.8vw,34px);display:block;letter-spacing:-1px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font-size:12px;color:var(--mu);font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.feat .card{margin:0}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--g1),var(--g2));margin-bottom:10px}
+.ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tip{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;border-radius:14px;padding:11px 16px;font-weight:700;margin-bottom:14px;animation:in .4s both}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;background:var(--sf);border:1.5px solid var(--ln);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.2s}
+.chip.on{border-color:var(--g2);background:var(--sf2)}
+.dot{width:12px;height:12px;border-radius:4px}
+svg.map{width:100%;display:block;border-radius:14px;border:1px solid var(--ln)}
+.ring{transform-box:fill-box;transform-origin:center;animation:rg 3.2s ease-in-out infinite}
+@keyframes rg{50%{transform:scale(1.04)}}
+.flow{stroke-dasharray:4 5;animation:mv 1s linear infinite;stroke-width:1.8}
+@keyframes mv{to{stroke-dashoffset:-9}}
+.pin,.pop{transform-box:fill-box;transform-origin:center;animation:pop .55s both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pp 2.4s infinite;opacity:.5}
+@keyframes pp{to{transform:scale(2.3);opacity:0}}
+.tf{transform-box:fill-box;transform-origin:bottom;animation:tf 3.2s ease-out both}
+@keyframes tf{from{transform:scaleY(0)}}
+.drive{animation:dr 3.2s ease-in-out .3s both}
+@keyframes dr{to{transform:translateX(120px)}}
+.live{width:9px;height:9px;border-radius:50%;background:var(--pos);display:inline-block;margin-right:7px;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(15,157,88,.6)}100%{box-shadow:0 0 0 9px transparent}}
+.big{font-size:32px;font-weight:800;letter-spacing:-1.2px}
+.bar{height:9px;border-radius:5px;background:var(--sf2);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--g2),var(--or2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tag{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--sf2);color:var(--mu);white-space:nowrap}
+.tag.ok{background:rgba(16,185,129,.18);color:var(--pos)}.tag.ac{background:rgba(255,122,26,.16);color:var(--or)}
+label{display:block;font-size:12px;font-weight:700;color:var(--mu);margin:12px 0 5px}
+input,select{width:100%;padding:12px;border:1.5px solid var(--ln);border-radius:12px;background:var(--sf2);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--g2);outline-offset:1px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px}
+.seg button,.qs button{background:var(--sf2);border:1.5px solid var(--ln);color:var(--ink);border-radius:10px;padding:10px 4px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.seg button.on{border-color:var(--g2);color:var(--g1);background:var(--sf)}
+.qs{display:flex;gap:6px;margin-top:6px}.qs button{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:10px 4px;text-align:left;font-size:13px;border-top:1px solid var(--ln)}
+th{font-size:11px;color:var(--mu);border-top:0}
+td:last-child,th:last-child{text-align:right}
+tr.best td{background:rgba(255,176,32,.18)}
+.meter{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--neg),#f5b800,var(--pos));position:relative;margin:8px 0 4px}
+.meter i{position:absolute;top:-4px;width:5px;height:17px;border-radius:3px;background:var(--ink);margin-left:-2px;transition:left .6s}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 14px 32px;color:var(--mu);font-weight:700}
+.tl li:before{content:"";position:absolute;left:9px;top:20px;bottom:-2px;width:2px;background:var(--ln)}
+.tl li:last-child:before{display:none}
+.tl li i{position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:2px solid var(--ln);background:var(--sf)}
+.tl li.d{color:var(--ink)}.tl li.d i{background:var(--pos);border-color:var(--pos);animation:pop .4s}
+.tl li.a{color:var(--or)}.tl li.a i{border-color:var(--or);animation:pl2 1.6s infinite}
+@keyframes pl2{0%{box-shadow:0 0 0 0 rgba(255,122,26,.55)}100%{box-shadow:0 0 0 9px transparent}}
+.empty{text-align:center;color:var(--mu);padding:26px 8px}
+.spin{width:16px;height:16px;border:2.5px solid var(--ln);border-top-color:var(--g2);border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;border-radius:2px;z-index:20;animation:fall 2.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--sf);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;font-weight:800;padding:10px 2px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--g2)}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.3s;max-width:92%;text-align:center;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:900px){.dt{display:flex}nav{display:none}body{padding-bottom:30px}#toast{bottom:30px}}
+@media (max-width:900px){.g2,.hero{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hd"><div class="top"><div class="logo"><svg width="34" height="34" viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a5c47"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 10l8 4 8-4M8 22l8-4 8 4M16 14v4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Scrap Match</div><div class="dt" id="dt"></div><div class="lang" id="lang"></div></div></div>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+const D={
+heroT:['Sell scrap together. Earn more.','ஒன்றாக ஸ்கிராப் விற்போம். அதிகம் சம்பாதிப்போம்.'],
+heroS:['Small machine shops pool their metal scrap into one bulk load. Buyers compete on price and one truck collects from everyone.','சிறு கடைகள் உலோக ஸ்கிராப்பை ஒரே பெரிய லோடாக சேர்க்கின்றன. வாங்குபவர்கள் விலையில் போட்டியிடுவர்; ஒரே லாரி அனைவரிடமும் எடுக்கும்.'],
+cta1:['Run live demo','நேரடி டெமோ இயக்கு'],cta2:['Open the app','செயலியை திற'],
+c0:['Small shops list their scrap','சிறு கடைகள் ஸ்கிராப்பை பதிவு செய்கின்றன'],c1:['We pool it into one 300 kg load','ஒரே 300 கிலோ லோடாக சேர்க்கிறோம்'],c2:['Buyers compete. The price goes up','வாங்குபவர்கள் போட்டி; விலை உயரும்'],c3:['One truck. Everyone gets paid','ஒரே லாரி. அனைவருக்கும் பணம்'],
+f1:['Pool Radar','பூல் ரேடார்'],f1d:['Joins shops within 6 km into one load','6 கி.மீ. உள்ளான கடைகளை ஒரே லோடாக இணைக்கிறது'],
+f2:['Fair Price Meter','விலை நியாய மீட்டர்'],f2d:['Shows if a bid is low, fair or great','ஏலம் குறைவா, நியாயமா, சிறப்பா என காட்டும்'],
+f3:['Escrow payout','எஸ்க்ரோ பணம்'],f3d:['Paid by weighbridge-verified weight','எடை சரிபார்த்த பின் பணம்'],
+home:['Overview','மேலோட்டம்'],map:['Radar','ரேடார்'],sell:['Sell','விற்க'],deals:['Deals','ஒப்பந்தங்கள்'],
+pooled:['kg pooled','கிலோ சேர்ப்பு'],shopsN:['shops joined','இணைந்த கடைகள்'],trips:['trips saved','மிச்ச பயணம்'],co2:['kg CO₂ saved','கிலோ CO₂ குறைவு'],
+tipR:['Tap a metal to see which shops are pooling nearby.','அருகிலுள்ள கடைகள் எவை என காண உலோகத்தை தொடவும்.'],tipS:['Add your scrap. It joins the nearest pool automatically.','உங்கள் ஸ்கிராப்பை சேருங்கள்; அருகிலுள்ள பூலில் தானாக சேரும்.'],tipD:['Buyers send offers here. Accept the best one.','வாங்குபவர் விலைகள் இங்கே வரும்; சிறந்ததை ஏற்கவும்.'],
+radar:['Pool Radar','பூல் ரேடார்'],open:['Open for bids','ஏலம் திறந்தது'],coll:['Collecting','சேகரிப்பு'],shops:['shops','கடைகள்'],need:['kg more to unlock bids','கிலோ சேர்த்தால் ஏலம் திறக்கும்'],yard:['Buyer yard','வாங்குபவர் யார்டு'],invite:['Invite nearby shops','அருகிலுள்ள கடைகளை அழை'],join:['Add my scrap','என் ஸ்கிராப்பை சேர்'],
+sellT:['List your scrap','உங்கள் ஸ்கிராப்பை பதிவு செய்'],metal:['Metal','உலோகம்'],shopN:['Shop name','கடை பெயர்'],ar:['Area','பகுதி'],qty:['Quantity (kg)','அளவு (கிலோ)'],match:['Pool match','பூல் பொருத்தம்'],yardD:['to buyer yard','யார்டுக்கு தூரம்'],listB:['List scrap','பதிவு செய்'],
+nodeals:['No deals yet. List your scrap to start.','இன்னும் ஒப்பந்தம் இல்லை. ஸ்கிராப்பை பதிவு செய்யுங்கள்.'],wait:['Waiting for buyer offers…','வாங்குபவர் விலைக்காக காத்திருக்கிறது…'],
+buyer:['Buyer','வாங்குபவர்'],tot:['Total','மொத்தம்'],accB:['Accept best offer','சிறந்த விலையை ஏற்கவும்'],earns:['You earn','உங்களுக்கு'],cons:['Shop consent','கடை ஒப்புதல்'],done:['Accepted','ஏற்கப்பட்டது'],pend:['Pending','நிலுவை'],
+fair:['Price fairness','விலை நியாயம்'],lo:['Low','குறைவு'],fi:['Fair','நியாயம்'],gr:['Great','சிறப்பு'],
+s1:['Pool formed (300 kg)','பூல் உருவானது (300 கிலோ)'],s2:['All shops accepted the offer','எல்லா கடைகளும் ஏற்றன'],s3:['Buyer funds escrow','வாங்குபவர் எஸ்க்ரோவில் பணம்'],s4:['Truck pickup · Tomorrow 10:00','லாரி பிக்அப் · நாளை 10:00'],s5:['Weighbridge check','எடை சரிபார்ப்பு'],s6:['UPI payout to each shop','ஒவ்வொரு கடைக்கும் UPI பணம்'],
+pay:['Payout by verified weight','சரிபார்த்த எடைக்கு பணம்'],esc:['Held in escrow until weighbridge check','எடை சரிபார்க்கும் வரை எஸ்க்ரோவில்'],
+fill:['Please enter shop name and kg','கடை பெயர், கிலோ உள்ளிடவும்'],added:['Scrap listed','பதிவானது'],allok:['Pickup booked!','பிக்அப் உறுதி!'],listedK:['kg listed by you','நீங்கள் பதிவு செய்த கிலோ']};
+const M={ms:{n:['Mild steel','மைல்டு ஸ்டீல்'],r:30,c:'#2f80ed'},al:{n:['Aluminium','அலுமினியம்'],r:140,c:'#9b6bff'},br:{n:['Brass','பித்தளை'],r:380,c:'#f2a900'},ci:{n:['Cast iron','வார்ப்பிரும்பு'],r:25,c:'#ef5a3c'}};
+const AR={Ganapathy:[150,42],Saravanampatti:[238,34],Peelamedu:[214,84],Singanallur:[268,142],Kurichi:[96,172],Podanur:[62,128]},H=[170,112],TARGET=300;
+const L={
+ms:{shops:[{n:'Sri Murugan Lathe Works',a:'Ganapathy',kg:90},{n:'Kovai Precision',a:'Peelamedu',kg:120},{n:'Annapoorani Engg',a:'Kurichi',kg:70}],bids:[],ok:{}},
+al:{shops:[{n:'Velan Die Casting',a:'Singanallur',kg:100},{n:'Rathna Tools',a:'Saravanampatti',kg:110},{n:'Sakthi Fabricators',a:'Peelamedu',kg:120}],bids:[{b:'Kongu Metal Traders',p:128},{b:'Tirupur Alloys',p:121}],ok:{}},
+br:{shops:[{n:'Sri Lakshmi Fittings',a:'Ganapathy',kg:45},{n:'Podanur Valves',a:'Podanur',kg:60}],bids:[],ok:{}},
+ci:{shops:[{n:'Kurichi Castings',a:'Kurichi',kg:35}],bids:[],ok:{}}};
+let tab='home',sel='ms',sm='ms',lang='both',sc=0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>{const[e,a]=D[k];return lang=='en'?e:lang=='ta'?a:`${e}<small class="ta">${a}</small>`};
+const tp=k=>D[k][lang=='ta'?1:0];
+const tt=k=>lang=='both'?D[k][0]+' · '+D[k][1]:D[k][lang=='ta'?1:0];
+const mn=k=>{const[e,a]=M[k].n;return lang=='en'?e:lang=='ta'?a:`${e}<small class="ta">${a}</small>`};
+const tot=k=>L[k].shops.reduce((a,s)=>a+s.kg,0);
+const topBid=k=>L[k].bids.slice().sort((a,b)=>b.p-a.p)[0];
+const conf=k=>L[k].shops.length>0&&topBid(k)&&L[k].shops.every(s=>L[k].ok[s.n]);
+const mine=k=>L[k].shops.find(s=>s.mine);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const km=p=>Math.hypot(p[0]-H[0],p[1]-H[1])*.06;
+const pos=s=>{const b=AR[s.a]||H,j=(s.n.charCodeAt(0)+s.n.length)%7;return[b[0]+(j-3)*4,b[1]+((j*3)%7-3)*4]};
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2300)}
+function confetti(){for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=['#ff7a1a','#ffb020','#10b981','#34d399','#fff'][i%5];e.style.animationDelay=Math.random()*.6+'s';e.style.animationDuration=1.9+Math.random()*1.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
+function sr(){if(!(document.activeElement&&document.activeElement.tagName=='INPUT'))render()}
+function setLang(l){lang=l;render()}
+function go(x){tab=x;render()}
+function pick(k){sel=k;render()}
+function chips(){return '<div class="chips">'+Object.keys(M).map(k=>`<button class="chip ${sel==k?'on':''}" onclick="pick('${k}')"><span class="dot" style="background:${M[k].c}"></span>${M[k].n[lang=='ta'?1:0]} <b>${tot(k)}</b></button>`).join('')+'</div>'}
+function mapSVG(k){
+ const S=L[k].shops,c=M[k].c,P=S.map(pos);
+ return `<svg class="map" viewBox="0 0 340 220" role="img" aria-label="Map"><rect width="340" height="220" fill="var(--map)"/><g fill="none" stroke="var(--ln)" stroke-width="3" stroke-linecap="round"><path d="M0 62Q120 38 340 92"/><path d="M44 0Q96 110 58 220"/><path d="M0 152Q170 118 340 192"/><path d="M204 0Q184 100 232 220"/></g><path d="M0 204C90 150 160 192 340 122" fill="none" stroke="#38bdf8" stroke-opacity=".45" stroke-width="9" stroke-linecap="round"/>`+
+ Object.keys(AR).map(a=>`<text x="${AR[a][0]}" y="${AR[a][1]+22}" font-size="8.5" font-weight="700" text-anchor="middle" fill="var(--mu)">${a}</text>`).join('')+
+ `<circle class="ring" cx="170" cy="112" r="105" fill="var(--g2)" fill-opacity=".07" stroke="var(--g2)" stroke-opacity=".7" stroke-dasharray="3 5"/><text x="170" y="12" font-size="9" font-weight="800" text-anchor="middle" fill="var(--g1)">6 km</text>`+
+ P.map(p=>`<line class="flow" x1="${p[0]}" y1="${p[1]}" x2="170" y2="112" stroke="${c}"/>`).join('')+
+ S.map((s,i)=>{const p=P[i],r=Math.min(13,6+s.kg/16);return `<g class="pin" style="animation-delay:${i*80}ms"><circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${s.mine?'#ff7a1a':c}" stroke="var(--sf)" stroke-width="2"/><text x="${p[0]}" y="${p[1]+2.6}" font-size="7" font-weight="800" text-anchor="middle" fill="#fff">${s.kg}</text></g>`}).join('')+
+ `<circle cx="170" cy="112" r="9" fill="var(--g1)"/><circle cx="170" cy="112" r="3.5" fill="#fff"/><text x="170" y="133" font-size="8.5" font-weight="800" text-anchor="middle" fill="var(--ink)">${tp('yard')}</text></svg>`;
+}
+function meter(k,p){const r=p/M[k].r,pc=Math.max(3,Math.min(97,(r-.6)/.6*100)),l=r<.85?'lo':r<1?'fi':'gr';return `<div class="row mu"><span>${t('fair')}</span><b style="color:var(--ink)">${t(l)}</b></div><div class="meter"><i style="left:${pc}%"></i></div>`}
+function inviteURL(k){return 'https://wa.me/?text='+encodeURIComponent(`Scrap Match: join the ${M[k].n[0]} load in Coimbatore. ${tot(k)}/${TARGET} kg filled. List your scrap for a better bulk price.`)}
+function tl(k){const c=conf(k),d=[tot(k)>=TARGET,c,c&&L[k].paid,0,0,0],a=d.findIndex(x=>!x);
+ return `<ul class="tl">${['s1','s2','s3','s4','s5','s6'].map((s,i)=>`<li class="${d[i]?'d':i==a?'a':''}"><i></i>${t(s)}</li>`).join('')}</ul>`}
+/* ---------- story stage ---------- */
+function scene(n){
+ const SH=[[70,55,120],[70,150,90],[70,245,90]],B=[[525,55,'Steel Mart',27],[525,150,'Kongu Metals',29],[525,245,'Tirupur Alloys',31]];
+ let g=`<path d="M150 205H590" stroke="rgba(255,255,255,.25)" stroke-dasharray="6 8" fill="none"/>`+SH.map((s,i)=>`<g class="pop" style="animation-delay:${i*140}ms"><rect x="${s[0]-30}" y="${s[1]-18}" width="60" height="36" rx="7" fill="#fff"/><path d="M${s[0]-30} ${s[1]-18}l10-13h40l10 13z" fill="#ffa63d"/><text x="${s[0]}" y="${s[1]+6}" font-size="13" font-weight="800" text-anchor="middle" fill="#0a5c47">${s[2]} kg</text></g>`).join('');
+ if(n==1)g+=SH.map((s,i)=>[0,1,2].map(j=>`<circle r="5" fill="#ffb020"><animateMotion dur="1.3s" begin="${j*.43+i*.1}s" repeatCount="indefinite" path="M${s[0]+32} ${s[1]}L226 150"/></circle>`).join('')).join('');
+ if(n==2)g+=B.map((b,i)=>`<path class="flow" d="M${b[0]-72} ${b[1]}L354 150" stroke="#ffd166" fill="none" opacity=".7"/>`).join('')+B.map((b,i)=>`<g class="pop" style="animation-delay:${500+i*750}ms"><rect x="${b[0]-72}" y="${b[1]-23}" width="144" height="46" rx="12" fill="#fff" ${i==2?'stroke="#ff7a1a" stroke-width="3"':''}/><text x="${b[0]-60}" y="${b[1]-4}" font-size="11" font-weight="700" fill="#4b6d60">${b[2]}</text><text x="${b[0]-60}" y="${b[1]+14}" font-size="17" font-weight="800" fill="#0a5c47">₹${b[3]}/kg</text>${i==2?`<text x="${b[0]+66}" y="${b[1]+14}" text-anchor="end" font-size="10" font-weight="800" fill="#ff7a1a">BEST</text>`:''}</g>`).join('');
+ if(n==3)g+=`<g class="pop" style="animation-delay:200ms"><circle cx="548" cy="150" r="30" fill="#fff"/><text x="548" y="146" font-size="11" font-weight="800" text-anchor="middle" fill="#0a5c47">Yard</text><text x="548" y="162" font-size="13" font-weight="800" text-anchor="middle" fill="#ff7a1a">₹</text></g>`+SH.map((s,i)=>`<g class="pop" style="animation-delay:${1700+i*350}ms"><rect x="${s[0]-38}" y="${s[1]+24}" width="76" height="22" rx="11" fill="#34d399"/><text x="${s[0]}" y="${s[1]+39}" font-size="11" font-weight="800" text-anchor="middle" fill="#04261c">${inr(s[2]*31)} ✓</text></g>`).join('');
+ g+=`<g class="${n==3?'drive':''}"><rect x="228" y="108" width="124" height="72" rx="8" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="2.5"/><clipPath id="cc"><rect x="228" y="108" width="124" height="72"/></clipPath><g clip-path="url(#cc)"><rect class="${n==1?'tf':''}" x="228" y="108" width="124" height="72" fill="#34d399" style="${n==0?'transform:scaleY(0)':''}"/></g><path d="M356 124h30l16 22v34h-46z" fill="#ffa63d"/><circle cx="262" cy="186" r="11" fill="#041f18" stroke="#fff" stroke-width="3"/><circle cx="388" cy="186" r="11" fill="#041f18" stroke="#fff" stroke-width="3"/><text x="290" y="152" font-size="23" font-weight="800" text-anchor="middle" fill="#fff"><tspan ${n==1?'data-to="300"':''}>${n==1?0:n==0?0:300}</tspan> kg</text></g>`;
+ return `<svg viewBox="0 0 600 290" role="img" aria-label="${tp('c'+n)}">${g}</svg>`;
+}
+function stage(){const s=$('#stg');if(!s)return;s.innerHTML=scene(sc);$('#cap').innerHTML=t('c'+sc);$('#dots').innerHTML=[0,1,2,3].map(i=>`<button class="${i==sc?'on':''}" onclick="sc=${i};stage()" aria-label="Scene ${i+1}"></button>`).join('');countUp()}
+setInterval(()=>{if(tab=='home'){sc=(sc+1)%4;stage()}},4800);
+/* ---------- marketplace simulation ---------- */
+function autoBids(k){
+ const nm=['Steel Mart','Kongu Metals','Tirupur Alloys'];
+ [[2400,.96,0],[4800,1.05,2]].forEach(([d,f,i])=>setTimeout(()=>{if(L[k].fin||L[k].ok[mine(k)&&mine(k).n])return;const p=Math.round(M[k].r*f);L[k].bids.push({b:nm[i],p});L[k].ok={};toast(nm[i]+' · ₹'+p+'/kg');sr()},d));
+}
+function finish(k){
+ if(L[k].fin)return;L[k].fin=1;toast(tt('allok'));confetti();
+ setTimeout(()=>{L[k].paid=1;sr()},2000);
+}
+function runConsent(k){
+ L[k].shops.filter(s=>!s.mine&&!L[k].ok[s.n]).forEach((s,i)=>setTimeout(()=>{L[k].ok[s.n]=1;toast(s.n+' ✓');if(conf(k))finish(k);sr()},1200*(i+1)));
+ if(conf(k))finish(k);
+}
+function acceptBest(k){L[k].ok[mine(k).n]=1;runConsent(k);render()}
+function addScrap(k,n,a,kg){
+ const ex=mine(k);ex?ex.kg+=kg:L[k].shops.push({n,a,kg,mine:1});
+ L[k].ok={};L[k].fin=0;sel=sm=k;
+ if(tot(k)>=TARGET&&!L[k].bids.length)autoBids(k);
+}
+function listScrap(){
+ const n=$('#sn').value.trim(),kg=+$('#kg').value;if(!n||!(kg>0)){toast(tt('fill'));return}
+ addScrap(sm,n,$('#sa').value,kg);toast(tt('added'));tab='deals';render();
+}
+function runDemo(){
+ const k='ms';if(!mine(k))addScrap(k,'Sri Ganesh Engineering','Ganapathy',40);
+ tab='deals';sel=k;render();setTimeout(()=>{if(topBid(k)&&!L[k].ok[mine(k).n])acceptBest(k)},6200);
+}
+/* ---------- screens ---------- */
+function homeV(){
+ let kg=0,sh=0,tr=0;for(const k in L){kg+=tot(k);sh+=L[k].shops.length;tr+=Math.max(0,L[k].shops.length-1)}
+ const F=[['f1','M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7.5 9.5L12 12l4.5-2.5'],['f2','M4 17a8 8 0 1116 0M12 17l4-6'],['f3','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4']];
+ return `<section class="hero"><div><h1>${t('heroT')}</h1><p>${t('heroS')}</p><div class="btns"><button class="btn" onclick="runDemo()">${tp('cta1')}</button><button class="btn w" onclick="go('map')">${tp('cta2')}</button></div></div>
+ <div class="stagebox"><div id="stg"></div><div id="cap"></div><div id="dots"></div></div></section>
+ <div class="kpi">${[[kg,'pooled'],[sh,'shopsN'],[tr,'trips'],[tr*12,'co2']].map(x=>`<div><b data-to="${x[0]}">0</b><span>${tp(x[1])}</span></div>`).join('')}</div>
+ <div class="feat">${F.map((f,i)=>`<div class="card" style="animation-delay:${i*90}ms"><div class="ic"><svg viewBox="0 0 24 24"><path d="${f[1]}"/></svg></div><h2>${t(f[0])}</h2><div class="mu" style="margin-top:4px">${tp(f[0]+'d')}</div></div>`).join('')}</div>`;
+}
+function mapV(){
+ const T=tot(sel),rdy=T>=TARGET;
+ return `<div class="tip">${tp('tipR')}</div>${chips()}<div class="g2"><div class="card"><h2><span class="live"></span>${t('radar')}</h2><div style="height:12px"></div>${mapSVG(sel)}</div>
+ <div class="card"><div class="row"><h2>${mn(sel)}</h2><span class="tag ${rdy?'ok':''}">${tp(rdy?'open':'coll')}</span></div>
+ <div style="margin-top:10px"><span class="big">${T}</span> <span class="mu">/ ${TARGET} kg</span></div><div class="bar"><i style="width:0" data-w="${Math.min(100,T/TARGET*100)}"></i></div>
+ ${rdy?'':`<div class="mu">${TARGET-T} ${tp('need')}</div>`}
+ <table>${L[sel].shops.map(s=>`<tr><td>${esc(s.n)}${s.mine?' <span class="tag ac">You</span>':''}<br><span class="mu">${s.a}</span></td><td><b>${s.kg} kg</b></td></tr>`).join('')}</table>
+ <button class="btn f" onclick="sm=sel;go('sell')">${t('join')}</button>
+ ${rdy?'':`<a class="btn f o" href="${inviteURL(sel)}" target="_blank" rel="noopener">${t('invite')}</a>`}</div></div>`;
+}
+function sellV(){
+ return `<div class="tip">${tp('tipS')}</div><div class="g2"><div class="card"><h2>${t('sellT')}</h2><label>${t('metal')}</label><div class="seg">${Object.keys(M).map(k=>`<button data-k="${k}" class="${sm==k?'on':''}" onclick="pickM('${k}')">${M[k].n[lang=='ta'?1:0]}</button>`).join('')}</div>
+ <label for="sn">${t('shopN')}</label><input id="sn" value="Sri Ganesh Engineering">
+ <label for="sa">${t('ar')}</label><select id="sa" onchange="prev()">${Object.keys(AR).map(a=>`<option>${a}</option>`).join('')}</select>
+ <label for="kg">${t('qty')}</label><input id="kg" type="number" inputmode="numeric" min="1" placeholder="40" oninput="prev()">
+ <div class="qs">${[10,25,50].map(n=>`<button onclick="addQ(${n})">+${n}</button>`).join('')}</div>
+ <div id="pv" style="margin-top:12px"></div><button class="btn f" onclick="listScrap()">${t('listB')}</button></div>
+ <div class="card"><h2>${t('radar')}</h2><div style="height:12px"></div>${mapSVG(sm)}</div></div>`;
+}
+function pickM(k){sm=sel=k;const a=[$('#sn').value,$('#sa').value,$('#kg').value];render();$('#sn').value=a[0];$('#sa').value=a[1];$('#kg').value=a[2];prev()}
+function addQ(n){const e=$('#kg');e.value=(+e.value||0)+n;prev()}
+function prev(){const kg=+$('#kg').value||0,p=AR[$('#sa').value],T=tot(sm)+kg;
+ $('#pv').innerHTML=`<div class="row mu"><span>${tp('match')} · ${km(p).toFixed(1)} km ${tp('yardD')}</span><b style="color:var(--ink)">${T}/${TARGET} kg</b></div><div class="bar"><i style="width:${Math.min(100,T/TARGET*100)}%"></i></div>`}
+function dealsV(){
+ const ks=Object.keys(L).filter(k=>mine(k)),tip=`<div class="tip">${tp('tipD')}</div>`;
+ if(!ks.length)return tip+`<div class="card empty">${tp('nodeals')}<br><button class="btn" style="margin-top:14px" onclick="go('sell')">${t('sellT')}</button></div>`;
+ return tip+'<div class="g3">'+ks.map(k=>{
+  const T=tot(k),b=topBid(k),S=L[k].bids.slice().sort((x,y)=>y.p-x.p),c=conf(k),m=mine(k),acc=L[k].ok[m.n];
+  return `<div class="card"><div class="row"><h2>${mn(k)} · ${T} kg</h2><span class="tag ${T>=TARGET?'ok':''}">${tp(T>=TARGET?'open':'coll')}</span></div>
+  <div class="mu">${m.kg} ${tp('listedK')}</div>
+  ${T<TARGET?`<div class="bar"><i style="width:${T/TARGET*100}%"></i></div><div class="mu">${TARGET-T} ${tp('need')}</div><a class="btn f o" href="${inviteURL(k)}" target="_blank" rel="noopener">${t('invite')}</a>`:
+  !S.length?`<div class="empty"><span class="spin"></span>${tp('wait')}</div>`:
+  `<table><tr><th>${tp('buyer')}</th><th>₹/kg</th><th>${tp('tot')}</th></tr>${S.map((x,i)=>`<tr class="${i?'':'best'}"><td>${esc(x.b)}</td><td><b>${x.p}</b></td><td>${inr(x.p*T)}</td></tr>`).join('')}</table>${meter(k,b.p)}
+  ${acc?`<div class="row" style="margin-top:8px"><h2>${t('cons')}</h2><span class="mu">${L[k].shops.filter(s=>L[k].ok[s.n]).length}/${L[k].shops.length}</span></div><table>${L[k].shops.map(s=>`<tr><td>${esc(s.n)}</td><td><span class="tag ${L[k].ok[s.n]?'ok':''}">${tp(L[k].ok[s.n]?'done':'pend')}</span></td></tr>`).join('')}</table>`:
+  `<button class="btn f" onclick="acceptBest('${k}')">${t('accB')} · ${tp('earns')} ${inr(m.kg*b.p)}</button>`}`}
+  ${T>=TARGET&&S.length?tl(k):''}
+  ${c&&L[k].paid?`<div class="row" style="margin-top:4px"><h2>${t('pay')}</h2><b>${inr(T*b.p)}</b></div><div class="mu">${tp('esc')}</div><table>${L[k].shops.map(s=>`<tr><td>${esc(s.n)}</td><td><b>${inr(s.kg*b.p)}</b></td></tr>`).join('')}</table>`:''}</div>`}).join('')+'</div>';
+}
+const IC={home:'<path d="M3 11l9-8 9 8v10H3z"/>',map:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',sell:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',deals:'<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>'};
+function countUp(){document.querySelectorAll('[data-to]').forEach(e=>{const to=+e.dataset.to,s=performance.now(),d=e.closest('svg')?2800:900;(function f(n){const p=Math.min(1,(n-s)/d);e.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)})(s)})}
+function render(){
+ document.documentElement.lang=lang=='ta'?'ta':'en';
+ const tabs=['home','map','sell','deals'];
+ $('#app').innerHTML={home:homeV,map:mapV,sell:sellV,deals:dealsV}[tab]();
+ $('#nav').innerHTML=tabs.map(x=>`<button class="${tab==x?'on':''}" onclick="go('${x}')"><svg viewBox="0 0 24 24">${IC[x]}</svg><span>${t(x)}</span></button>`).join('');
+ $('#dt').innerHTML=tabs.map(x=>`<button class="${tab==x?'on':''}" onclick="go('${x}')">${t(x)}</button>`).join('');
+ $('#lang').innerHTML=[['en','EN'],['ta','தமிழ்'],['both','EN+த']].map(x=>`<button class="${lang==x[0]?'on':''}" onclick="setLang('${x[0]}')">${x[1]}</button>`).join('');
+ if(tab=='sell')prev();
+ if(tab=='home')stage();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+ countUp();
+}
+render();
+</script>
+</body>
+</html>
